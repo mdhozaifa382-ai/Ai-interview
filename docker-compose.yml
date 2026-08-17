@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  ai-interview-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai_interview_practice
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - DATABASE_PATH=data/app.db
+      - AUTH_SECRET=super-secret-key-change-in-production-ai-interview-2026
+      - AI_API_KEY=${AI_API_KEY:-AQ.Ab8RN6LmT2FUxWFBvQhy-lgOtqeVpMgl-Tn3fx6A4TBeodPzCA}
+      - GEMINI_MODEL=gemini-1.5-flash
+      - INDIAN_PAYMENT_KEY_ID=${INDIAN_PAYMENT_KEY_ID:-pay_ind_live_key}
+      - INDIAN_PAYMENT_KEY_SECRET=${INDIAN_PAYMENT_KEY_SECRET:-AQ.Ab8RN6LmT2FUxWFBvQhy-lgOtqeVpMgl-Tn3fx6A4TBeodPzCA}
+      - INDIAN_PAYMENT_WEBHOOK_SECRET=${INDIAN_PAYMENT_WEBHOOK_SECRET:-AQ.Ab8RN6LmT2FUxWFBvQhy-lgOtqeVpMgl-Tn3fx6A4TBeodPzCA}
+      - PAYMENT_MODE=LIVE
+      - MERCHANT_UPI_ID=mdhozaifa5961@nyes
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/payments/plans"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

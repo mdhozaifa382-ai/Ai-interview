@@ -1,0 +1,32 @@
+# Official Render Blueprint for AI Interview Practice SaaS Platform
+services:
+  - type: web
+    name: ai-interview-practice
+    env: python
+    buildCommand: pip install -r requirements.txt && python -m app.database
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 4
+    plan: free
+    healthCheckPath: /api/payments/plans
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: DATABASE_PATH
+        value: data/app.db
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: AI_API_KEY
+        sync: false
+      - key: INDIAN_PAYMENT_KEY_ID
+        value: pay_ind_live_key
+      - key: INDIAN_PAYMENT_KEY_SECRET
+        sync: false
+      - key: INDIAN_PAYMENT_WEBHOOK_SECRET
+        sync: false
+      - key: PAYMENT_MODE
+        value: LIVE
+      - key: MERCHANT_UPI_ID
+        value: mdhozaifa5961@nyes
+    disk:
+      name: sqlite-data
+      mountPath: /app/data
+      sizeGB: 1

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Interview Practice — Practice Smarter. Interview Better. Get Career Ready.</title>
+  <meta name="description" content="Master HR, Technical, Behavioral, Coding, Resume, and Job Description interviews using realistic AI mock interviewers. Instant scoring, STAR feedback, and Indian UPI payments.">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Razorpay Checkout SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="#home" class="nav-brand">
+      <div class="brand-logo">AI</div>
+      <span>AI Interview Practice</span>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#features" class="nav-link">Features</a></li>
+      <li><a href="#types" class="nav-link">Interview Types</a></li>
+      <li><a href="#pricing" class="nav-link">Pricing (₹ INR)</a></li>
+      <li><a href="#portfolio-checker" class="nav-link">Portfolio Checker</a></li>
+      <li><a href="#blog" class="nav-link">Blog</a></li>
+      <li class="auth-only" style="display:none;"><a href="#dashboard" class="nav-link">Dashboard</a></li>
+      <li class="auth-only" style="display:none;"><a href="#portfolio-builder" class="nav-link">My Portfolio</a></li>
+      <li class="owner-only" style="display:none;"><a href="#owner" class="nav-link" style="color:var(--accent-amber);">Owner Panel</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div id="guest-actions" style="display:flex; gap:8px; align-items:center;">
+        <button class="btn btn-secondary btn-sm" onclick="app.showAuthModal('login')"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+        <button class="btn btn-primary btn-sm" onclick="app.showAuthModal('register')"><i class="fa-solid fa-user-plus"></i> Register</button>
+        <button class="btn btn-outline btn-sm" style="border-color:var(--accent-amber); color:var(--accent-amber);" onclick="app.showAuthModal('owner')"><i class="fa-solid fa-user-shield"></i> Owner Access</button>
+      </div>
+      <div id="user-actions" style="display:none;">
+        <span id="nav-user-name" style="font-weight:600; font-size:0.9rem; margin-right:8px;">User</span>
+        <button class="btn btn-outline btn-sm" onclick="app.navigate('dashboard')">Dashboard</button>
+        <button class="btn btn-secondary btn-sm" onclick="auth.logout()"><i class="fa-solid fa-sign-out"></i> Logout</button>
+      </div>
+      <button class="mobile-toggle" onclick="app.toggleMobileMenu()"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- Main Dynamic View Container -->
+  <main class="main-content" id="app-view">
+
+    <!-- HOME / LANDING VIEW -->
+    <section id="view-home" class="view-section">
+      <div class="hero-section">
+        <div class="hero-badge"><i class="fa-solid fa-sparkles"></i> AI-Powered Mock Interview Platform</div>
+        <h1 class="hero-title">Practice Smarter. Interview Better. <span class="gradient-text">Get Career Ready.</span></h1>
+        <p class="hero-subtitle">Prepare for HR, Technical, Coding, Behavioral, and Resume interviews with real-time AI feedback tailored for freshers, students, and job seekers in India.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="app.startFreeFlow()">Start Free <i class="fa-solid fa-arrow-right"></i></button>
+          <a href="#pricing" class="btn btn-secondary">View Pricing (₹49 - ₹99/mo)</a>
+        </div>
+      </div>
+
+      <!-- Features Grid -->
+      <div id="features" class="features-section">
+        <div class="section-header">
+          <h2 class="section-title">Everything You Need to Ace Your Placement</h2>
+          <p class="section-desc">Designed for job seekers with realistic AI interviewers, category score breakdowns, and Indian UPI / Debit / Credit Card payments.</p>
+        </div>
+        <div class="grid-3">
+          <div class="glass-panel feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-robot"></i></div>
+            <h3>Dynamic AI Interviewer</h3>
+            <p style="color:var(--text-muted); margin-top:8px;">Asks targeted single questions, context-aware follow-ups, and adjusts difficulty dynamically without scripted loops.</p>
+          </div>
+          <div class="glass-panel feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-code"></i></div>
+            <h3>Interactive Coding Arena</h3>
+            <p style="color:var(--text-muted); margin-top:8px;">Solve coding questions directly inside our browser code editor with automated test case evaluation.</p>
+          </div>
+          <div class="glass-panel feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h3>Detailed Category Scoring</h3>
+            <p style="color:var(--text-muted); margin-top:8px;">Receive 0-100 scores across Technical Knowledge, Communication, Relevance, STAR Answer Structure, and Problem Solving.</p>
+          </div>
+          <div class="glass-panel feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-file-contract"></i></div>
+            <h3>Resume & JD Analyzer</h3>
+            <p style="color:var(--text-muted); margin-top:8px;">Upload your PDF/DOCX resume or paste a target Job Description to generate tailored mock interview questions.</p>
+          </div>
+          <div class="glass-panel feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-globe"></i></div>
+            <h3>Portfolio Checker & Builder</h3>
+            <p style="color:var(--text-muted); margin-top:8px;">Audit your portfolio URL for design, content, projects, and SEO weaknesses or host a clean portfolio at yourdomain.com/portfolio/username.</p>
+          </div>
+          <div class="glass-panel feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <h3>Indian Payments (UPI & Cards)</h3>
+            <p style="color:var(--text-muted); margin-top:8px;">Seamless, instant payment processing via Google Pay, PhonePe, Paytm, BHIM UPI, Cards, and Net Banking in ₹ INR.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interview Types -->
+      <div id="types" class="features-section" style="border-top: 1px solid var(--border-color);">
+        <div class="section-header">
+          <h2 class="section-title">6 Specialized Interview Categories</h2>
+        </div>
+        <div class="grid-3">
+          <div class="glass-panel feature-card">
+            <h3>HR Interview</h3>
+            <p style="color:var(--text-muted); margin-top:6px;">Tell me about yourself, strengths, weaknesses, teamwork, leadership, and conflict resolution.</p>
+          </div>
+          <div class="glass-panel feature-card">
+            <h3>Technical Interview</h3>
+            <p style="color:var(--text-muted); margin-top:6px;">Python, Java, C++, DSA, DBMS, OS, Computer Networks, OOP, AI/ML, System Design.</p>
+          </div>
+          <div class="glass-panel feature-card">
+            <h3>Behavioral Interview</h3>
+            <p style="color:var(--text-muted); margin-top:6px;">Workplace scenarios evaluated against the STAR (Situation, Task, Action, Result) methodology.</p>
+          </div>
+          <div class="glass-panel feature-card">
+            <h3>Coding Interview</h3>
+            <p style="color:var(--text-muted); margin-top:6px;">Solve algorithmic problems with starter code templates and edge-case testing.</p>
+          </div>
+          <div class="glass-panel feature-card">
+            <h3>Resume Interview</h3>
+            <p style="color:var(--text-muted); margin-top:6px;">Questions generated directly from your extracted resume projects, education, and skills.</p>
+          </div>
+          <div class="glass-panel feature-card">
+            <h3>Job Description Interview</h3>
+            <p style="color:var(--text-muted); margin-top:6px;">Customized questions matching your target company's job post requirements.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pricing Section (INR ₹) -->
+      <div id="pricing" class="pricing-section">
+        <div class="section-header">
+          <h2 class="section-title">Simple, Affordable Pricing for Indian Job Seekers</h2>
+          <p class="section-desc">Unlock full AI mock interviews with Instant UPI (Google Pay, PhonePe, Paytm), Debit & Credit Cards, and Netbanking support.</p>
+        </div>
+        <div class="grid-3" id="pricing-cards-container">
+          <!-- Pricing cards rendered dynamically via JS in ₹ INR -->
+        </div>
+      </div>
+
+      <!-- Specialized Packages Section -->
+      <div class="pricing-section" style="padding-top:0;">
+        <div class="section-header">
+          <h2 class="section-title">Specialized Career Packages (₹499 – ₹999)</h2>
+        </div>
+        <div class="grid-3" id="package-cards-container">
+          <!-- Package cards rendered dynamically via JS in ₹ INR -->
+        </div>
+      </div>
+    </section>
+
+    <!-- USER DASHBOARD VIEW -->
+    <section id="view-dashboard" class="view-section" style="display:none;">
+      <div class="dashboard-container">
+        <div class="welcome-header">
+          <div>
+            <h1 style="font-size:2rem;">Welcome back, <span id="dash-user-name" class="gradient-text">Candidate</span>!</h1>
+            <p style="color:var(--text-muted);">Track your mock interview scores, practice weak topics, and check remaining credits.</p>
+          </div>
+          <div>
+            <button class="btn btn-primary" onclick="interviewUI.openSetupModal()"><i class="fa-solid fa-play"></i> Start New Interview</button>
+          </div>
+        </div>
+
+        <div class="metrics-row">
+          <div class="glass-panel metric-card">
+            <div class="metric-label">Current Plan</div>
+            <div class="metric-value" id="dash-plan-name" style="font-size:1.6rem; color:var(--primary-cyan);">Free Starter</div>
+            <div class="metric-sub" id="dash-plan-sub">3 Free Credits / mo</div>
+          </div>
+          <div class="glass-panel metric-card">
+            <div class="metric-label">Interviews Completed</div>
+            <div class="metric-value" id="dash-total-interviews">0</div>
+            <div class="metric-sub">Total Practice Sessions</div>
+          </div>
+          <div class="glass-panel metric-card">
+            <div class="metric-label">Average Score</div>
+            <div class="metric-value" id="dash-avg-score">0.0</div>
+            <div class="metric-sub">Out of 100</div>
+          </div>
+          <div class="glass-panel metric-card">
+            <div class="metric-label">Remaining Credits</div>
+            <div class="metric-value" id="dash-remaining-credits" style="color:var(--accent-emerald);">3</div>
+            <div class="metric-sub">Available Sessions</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:24px; margin-bottom:32px;">
+          <div class="glass-panel" style="padding:28px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+              <h3 style="font-size:1.3rem;">Recent Interviews</h3>
+              <a href="#history" onclick="dashboard.loadHistory()">View History</a>
+            </div>
+            <div id="dash-recent-list">
+              <p style="color:var(--text-muted);">No interviews completed yet. Click 'Start New Interview' to begin.</p>
+            </div>
+          </div>
+
+          <div class="glass-panel" style="padding:28px;">
+            <h3 style="font-size:1.3rem; margin-bottom:16px;">Quick Actions</h3>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <button class="btn btn-secondary" onclick="interviewUI.openSetupModal()"><i class="fa-solid fa-play"></i> Start Interview</button>
+              <button class="btn btn-secondary" onclick="app.showResumeModal()"><i class="fa-solid fa-file-upload"></i> Upload Resume</button>
+              <button class="btn btn-secondary" onclick="app.navigate('portfolio-checker')"><i class="fa-solid fa-chart-pie"></i> Check Portfolio URL</button>
+              <button class="btn btn-secondary" onclick="app.navigate('portfolio-builder')"><i class="fa-solid fa-laptop-code"></i> Build Portfolio</button>
+              <button class="btn btn-outline" onclick="app.navigate('pricing')"><i class="fa-solid fa-crown"></i> Upgrade Plan (₹ INR)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO CHECKER VIEW -->
+    <section id="view-portfolio-checker" class="view-section" style="display:none;">
+      <div class="dashboard-container" style="max-width:900px;">
+        <div class="section-header">
+          <h1 class="section-title">Portfolio Checker & Website Auditor</h1>
+          <p class="section-desc">Enter your public portfolio website URL (e.g. <code>https://yourname.dev</code>) for instant score audit and top 5 actionable improvements.</p>
+        </div>
+        <div class="glass-panel" style="padding:32px; margin-bottom:32px;">
+          <div class="form-group">
+            <label class="form-label">Portfolio Website URL</label>
+            <div style="display:flex; gap:12px;">
+              <input type="url" id="checker-url-input" class="form-control" placeholder="https://example.com" value="https://example.com">
+              <button class="btn btn-primary" onclick="portfolioUI.runCheck()"><i class="fa-solid fa-magnifying-glass"></i> Audit Portfolio</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="checker-results-container" style="display:none;">
+          <!-- Audit Results rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO BUILDER VIEW -->
+    <section id="view-portfolio-builder" class="view-section" style="display:none;">
+      <div class="dashboard-container">
+        <div class="welcome-header">
+          <div>
+            <h1>Portfolio Builder</h1>
+            <p style="color:var(--text-muted);">Create and host your professional candidate portfolio page.</p>
+          </div>
+          <div id="portfolio-public-link-container"></div>
+        </div>
+        <div class="glass-panel" style="padding:32px;">
+          <form id="portfolio-builder-form" onsubmit="portfolioUI.savePortfolio(event)">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+              <div class="form-group">
+                <label class="form-label">Portfolio Username (for public link)</label>
+                <input type="text" id="builder-username" class="form-control" placeholder="johndoe" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Professional Title</label>
+                <input type="text" id="builder-title" class="form-control" placeholder="John Doe — Full Stack Developer" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">About Me / Summary</label>
+              <textarea id="builder-about" class="form-control" style="height:90px;" placeholder="Computer Science student passionate about building scalable web apps..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Technical Skills (comma separated)</label>
+              <input type="text" id="builder-skills" class="form-control" placeholder="Python, React, FastApi, SQL, Git">
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+              <div class="form-group">
+                <label class="form-label">GitHub URL</label>
+                <input type="url" id="builder-github" class="form-control" placeholder="https://github.com/username">
+              </div>
+              <div class="form-group">
+                <label class="form-label">LinkedIn URL</label>
+                <input type="url" id="builder-linkedin" class="form-control" placeholder="https://linkedin.com/in/username">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Save & Publish Portfolio</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG VIEW -->
+    <section id="view-blog" class="view-section" style="display:none;">
+      <div class="dashboard-container">
+        <div class="section-header">
+          <h1 class="section-title">Interview & Career Resources Blog</h1>
+          <p class="section-desc">Expert articles on B.Tech placements, HR STAR answers, coding practice, and portfolio tips.</p>
+        </div>
+        <div class="grid-3" id="blog-posts-container">
+          <!-- Blog posts rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- OWNER / ADMIN VIEW -->
+    <section id="view-owner" class="view-section" style="display:none;">
+      <div class="dashboard-container">
+        <div class="welcome-header">
+          <div>
+            <h1>Platform Owner Control Suite</h1>
+            <p style="color:var(--text-muted);">Real-time business revenue in ₹ INR, Indian payment settlements, user management, and AI usage monitoring.</p>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-secondary btn-sm" onclick="ownerUI.openPaymentSettings()"><i class="fa-solid fa-sliders"></i> Payment Settings</button>
+            <button class="btn btn-secondary btn-sm" onclick="ownerUI.openPlanEditor()"><i class="fa-solid fa-tags"></i> Edit Plans & Prices</button>
+            <button class="btn btn-secondary btn-sm" onclick="ownerUI.openCouponModal()"><i class="fa-solid fa-ticket"></i> Manage Coupons</button>
+          </div>
+        </div>
+
+        <div class="metrics-row">
+          <div class="glass-panel metric-card">
+            <div class="metric-label">Today's Revenue</div>
+            <div class="metric-value" id="owner-today-rev" style="color:var(--accent-emerald);">₹0</div>
+            <div class="metric-sub">Gross Daily Payments</div>
+          </div>
+          <div class="glass-panel metric-card">
+            <div class="metric-label">Monthly Revenue (MRR)</div>
+            <div class="metric-value" id="owner-mrr" style="color:var(--primary-cyan);">₹0</div>
+            <div class="metric-sub">Active Subscriptions</div>
+          </div>
+          <div class="glass-panel metric-card">
+            <div class="metric-label">Total Net Settlement</div>
+            <div class="metric-value" id="owner-total-net" style="color:#ffffff;">₹0</div>
+            <div class="metric-sub" id="owner-fee-sub">After ~2% Gateway Fees</div>
+          </div>
+          <div class="glass-panel metric-card">
+            <div class="metric-label">Payment Mode</div>
+            <div class="metric-value" id="owner-mode-badge" style="font-size:1.6rem; color:var(--accent-amber);">TEST MODE</div>
+            <div class="metric-sub" id="owner-merchant-upi">UPI: mdhozaifa5961@nyes</div>
+          </div>
+        </div>
+
+        <!-- Settlement Analytics View -->
+        <div class="glass-panel" style="padding:28px; margin-bottom:32px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h3>Indian Merchant Settlement Summary</h3>
+            <span class="hero-badge" style="font-size:0.8rem;" id="settlement-status-badge">Auto-Settlement Active</span>
+          </div>
+          <div class="grid-3" style="margin-bottom:16px;">
+            <div style="background:rgba(255,255,255,0.03); padding:16px; border-radius:10px;">
+              <div style="color:var(--text-muted); font-size:0.85rem;">Gross Revenue Collected</div>
+              <div style="font-size:1.8rem; font-weight:800; color:#fff;" id="settle-gross">₹0</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03); padding:16px; border-radius:10px;">
+              <div style="color:var(--text-muted); font-size:0.85rem;">Estimated Gateway Fees (2%)</div>
+              <div style="font-size:1.8rem; font-weight:800; color:var(--accent-rose);" id="settle-fees">₹0</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03); padding:16px; border-radius:10px;">
+              <div style="color:var(--text-muted); font-size:0.85rem;">Merchant Net Settlement (Bank / UPI)</div>
+              <div style="font-size:1.8rem; font-weight:800; color:var(--accent-emerald);" id="settle-net">₹0</div>
+            </div>
+          </div>
+          <div style="font-size:0.85rem; color:var(--text-muted);">
+            <i class="fa-solid fa-building-columns"></i> Merchant UPI ID: <strong id="settle-upi-id" style="color:var(--primary-cyan);">mdhozaifa5961@nyes</strong>. Payments are automatically processed and verified by backend webhook signature verification.
+          </div>
+        </div>
+
+        <!-- User Management Table -->
+        <div class="glass-panel" style="padding:28px; margin-bottom:32px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h3>User Management</h3>
+            <input type="text" id="owner-user-search" class="form-control" style="width:250px;" placeholder="Search user..." onkeyup="ownerUI.filterUsers()">
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="owner-users-table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Role</th>
+                  <th>Plan</th>
+                  <th>Joined</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="owner-users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Payments Table -->
+        <div class="glass-panel" style="padding:28px; margin-bottom:32px;">
+          <h3>Indian Payment Transactions History (₹ INR)</h3>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>User</th>
+                  <th>Item</th>
+                  <th>Amount (₹)</th>
+                  <th>Method</th>
+                  <th>Order ID</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="owner-payments-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LIVE INTERVIEW ARENA MODAL / OVERLAY -->
+  <div id="arena-overlay" class="modal-overlay">
+    <div class="glass-panel arena-card" style="width:95%; max-width:860px; padding:32px; max-height:90vh; overflow-y:auto; background:#0b1120;">
+      <div class="arena-header">
+        <div>
+          <span class="hero-badge" id="arena-type-badge">HR INTERVIEW</span>
+          <h2 id="arena-role-title">Software Engineer</h2>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:1.4rem; font-weight:800; color:var(--primary-cyan);" id="arena-timer">00:00</div>
+          <button class="btn btn-secondary btn-sm" onclick="interviewUI.quitInterview()">Exit</button>
+        </div>
+      </div>
+
+      <div class="question-box" id="arena-question-text">
+        Loading interview question...
+      </div>
+
+      <div id="arena-coding-container" style="display:none;">
+        <label class="form-label">Code Editor</label>
+        <textarea id="arena-code-editor" class="code-editor-container" placeholder="// Write code solution here..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Your Answer Response</label>
+        <textarea id="arena-user-answer" class="answer-input" placeholder="Type your answer response here or use voice microphone input..."></textarea>
+      </div>
+
+      <div class="voice-bar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button class="mic-btn" id="arena-mic-btn" onclick="interviewUI.toggleMic()"><i class="fa-solid fa-microphone"></i></button>
+          <span style="font-size:0.85rem; color:var(--text-muted);" id="arena-mic-status">Click to speak answer</span>
+        </div>
+        <div>
+          <button class="btn btn-primary" onclick="interviewUI.submitAnswer()"><i class="fa-solid fa-paper-plane"></i> Submit Answer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTHENTICATION MODAL -->
+  <div id="auth-modal" class="modal-overlay">
+    <div class="glass-panel modal-card" style="max-width:440px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 class="modal-title" id="auth-modal-title">Sign In</h3>
+        <button style="background:none; border:none; color:#fff; font-size:1.4rem; cursor:pointer;" onclick="app.closeAuthModal()">&times;</button>
+      </div>
+
+      <!-- Auth Tab Switcher -->
+      <div style="display:flex; background:rgba(255,255,255,0.06); border-radius:8px; padding:4px; margin-bottom:20px; font-size:0.85rem;">
+        <button type="button" id="tab-login" class="auth-tab-btn active" style="flex:1; padding:8px; border:none; border-radius:6px; background:var(--primary-purple); color:#fff; cursor:pointer; font-weight:600;" onclick="auth.setMode('login')">Sign In</button>
+        <button type="button" id="tab-register" class="auth-tab-btn" style="flex:1; padding:8px; border:none; border-radius:6px; background:transparent; color:var(--text-muted); cursor:pointer; font-weight:600;" onclick="auth.setMode('register')">Register</button>
+        <button type="button" id="tab-owner" class="auth-tab-btn" style="flex:1; padding:8px; border:none; border-radius:6px; background:transparent; color:var(--text-muted); cursor:pointer; font-weight:600;" onclick="auth.setMode('owner')">Owner Login</button>
+      </div>
+
+      <form id="auth-form" onsubmit="auth.handleSubmit(event)">
+        <div class="form-group" id="group-full-name" style="display:none;">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="auth-full-name" class="form-control" placeholder="Candidate Name">
+        </div>
+        <div class="form-group">
+          <label class="form-label" id="auth-identifier-label">Email Address or User ID</label>
+          <input type="text" id="auth-email" class="form-control" placeholder="user@example.com or User ID" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="auth-password" class="form-control" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;" id="auth-submit-btn">Login</button>
+      </form>
+
+      <div style="margin-top:20px; text-align:center; font-size:0.85rem; color:var(--text-muted);">
+        <span id="auth-switch-text">Don't have an account?</span>
+        <a href="javascript:void(0)" id="auth-switch-link" onclick="auth.toggleMode()" style="font-weight:600; color:var(--primary-cyan);">Create Account</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container"></div>
+
+  <!-- Javascript Application Modules -->
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+  <script src="/static/js/interview.js"></script>
+  <script src="/static/js/portfolio.js"></script>
+  <script src="/static/js/pricing.js"></script>
+  <script src="/static/js/owner.js"></script>
+  <script src="/static/js/blog.js"></script>
+</body>
+</html>
